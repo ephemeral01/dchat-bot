@@ -1,0 +1,23 @@
+service: dchat-bot-callback
+
+provider:
+  name: nodejs
+  runtime: nodejs16
+  region: cn
+
+inputs:
+  name: dchat-bot-callback
+  src:
+    src: ./
+    exclude:
+      - .gitignore
+      - .git/**
+      - node_modules/**
+  handler: index.handler
+  events:
+    - http:
+        path: /callback
+        method: post
+    - http:
+        path: /
+        method: get
